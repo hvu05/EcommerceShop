@@ -1,0 +1,188 @@
+@import "../../../style/abstracts/variables";
+@import "../../../style/abstracts/mixins";
+
+.product-detail {
+  padding: $spacing-lg;
+  font-family: $font-main;
+  color: #222; // Tất cả chữ màu đen
+
+  &__heading {
+    text-align: center;
+    font-size: 2rem;
+    color: #222; // Đen
+    margin-bottom: $spacing-lg;
+    font-weight: 700;
+  }
+
+  &__container {
+    display: flex;
+    gap: $spacing-lg;
+    flex-wrap: wrap;
+    background-color: $white;
+    padding: $spacing-lg;
+    border-radius: 16px;
+    box-shadow: $shadow;
+    @include smooth();
+  }
+
+  &__image-container {
+    flex: 1 1 300px;
+    text-align: center;
+
+    .product-detail__image {
+      max-width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+  }
+
+  &__info-container {
+    flex: 1 1 400px;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+    color: #222; // Đen
+
+    p, label, strong {
+      color: #222;
+    }
+  }
+
+  &__subheading {
+    font-size: 1.2rem;
+    color: #222; // Đen
+    margin-top: $spacing-md;
+    font-weight: 700;
+  }
+
+  &__variants {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-md;
+
+    .variant-button {
+      padding: $spacing-sm $spacing-md;
+      border: 1.5px solid $primary-color;
+      border-radius: 8px;
+      background-color: #fff;
+      color: $primary-color;
+      cursor: pointer;
+      font-size: 0.95rem;
+      @include smooth();
+
+      &.selected {
+        background-color: $primary-color;
+        color: #fff;
+      }
+
+      &:hover {
+        background-color: lighten($primary-color, 15%);
+        color: #fff;
+      }
+    }
+  }
+
+  &__price {
+    p, label {
+      color: #222;
+    }
+    label {
+      display: block;
+      margin-top: $spacing-sm;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    input {
+      width: 100px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid lighten($primary-color, 30%);
+      font-size: 1rem;
+      margin-top: 4px;
+      @include smooth();
+
+      &:focus {
+        outline: none;
+        border-color: $primary-color;
+        box-shadow: 0 0 0 2px rgba($primary-color, 0.1);
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: $spacing-md;
+    margin-top: $spacing-md;
+
+    button {
+      flex: 1;
+      padding: $spacing-sm;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1.5px solid $primary-color;
+      @include smooth();
+
+      &.add-to-cart {
+        background-color: #fff;
+        color: $primary-color;
+        border: 1.5px solid $primary-color;
+
+        &:hover {
+          background-color: $primary-color;
+          color: #fff;
+        }
+
+        &:disabled {
+          background-color: lighten($primary-color, 30%);
+          color: #fff;
+          cursor: not-allowed;
+        }
+      }
+
+      &.buy-now {
+        background-color: $primary-color;
+        color: #fff;
+        border: 1.5px solid $primary-color;
+
+        &:hover {
+          background-color: darken($primary-color, 8%);
+        }
+
+        &:disabled {
+          background-color: lighten($primary-color, 30%);
+          color: #fff;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+}
+
+// Responsive
+@include respond(sm) {
+  .product-detail {
+    &__container {
+      flex-direction: column;
+      padding: $spacing-md;
+    }
+
+    &__image-container {
+      .product-detail__image {
+        max-height: 250px;
+      }
+    }
+
+    &__actions {
+      flex-direction: column;
+    }
+  }
+}
+.back-button-container {
+  padding: 10px;
+  display: flex;
+  align-items: center;
+}

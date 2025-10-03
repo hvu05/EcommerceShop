@@ -1,0 +1,129 @@
+@import "../../../../style/abstracts/variables";
+@import "../../../../style/abstracts/mixins";
+
+.put-address-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  @include fade-in(0.3s, ease-in);
+}
+
+.put-address-modal-content {
+  position: relative;
+  width: auto;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 15px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 30px 30px;
+  @include scale-in(0.4s, ease-out);
+}
+
+.edit-address-form {
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+  @include fade-in-up(0.6s, ease-out);
+
+  .form-group {
+    margin-bottom: 20px;
+    @include fade-in-up(1.2s, ease-out);
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: $primary-color;
+      font-weight: 500;
+      font-size: 0.95rem;
+      font-weight: bold;
+      @include smooth(0.3s);
+    }
+
+    input {
+      width: 310px;
+      padding: 12px 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: $font-main;
+      background: rgba(255, 255, 255, 0.9);
+      @include smooth(0.3s);
+
+      &:focus {
+        outline: none;
+        border-color: $primary-color;
+        box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+        transform: translateY(-1px);
+        background: white;
+      }
+
+      &::placeholder {
+        color: #999;
+        font-style: italic;
+      }
+
+      &:hover {
+        border-color: lighten($primary-color, 20%);
+      }
+    }
+
+    input[type="checkbox"] {
+      accent-color: $primary-color;
+      @include smooth(0.3s);
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+
+    button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: $font-main;
+      @include smooth(0.3s);
+
+      &[type="submit"] {
+        background: linear-gradient(135deg, $primary-color, darken($primary-color, 10%));
+        color: white;
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba($primary-color, 0.3);
+          background: linear-gradient(135deg, darken($primary-color, 5%), darken($primary-color, 15%));
+        }
+      }
+
+      &:not([type="submit"]) {
+        background: #f8f9fa;
+        color: $text-color;
+        border: 1px solid #e0e0e0;
+
+        &:hover {
+          background: #e9ecef;
+          transform: translateY(-1px);
+        }
+      }
+    }
+  }
+}
+
+

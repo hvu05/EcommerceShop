@@ -1,0 +1,84 @@
+@import "../../style/abstracts/variables";
+@import "../../style/abstracts/mixins";
+
+.user-page {
+  display: flex;
+  gap: 24px;
+  padding: 32px;
+}
+.sidebar {
+  width: 330px;
+  // background: #fff;
+  color: black;
+}
+.main-content {
+  flex: 1;
+  background: #fff;
+  margin: 20px 20px 20px -10px;
+  border-radius: 15px;
+  h2 {
+    justify-content: center;
+    display: flex;
+    padding: 20px 0;
+    color: black;
+  }
+  table {
+    margin: 0 auto;
+
+    td {
+      width: 200px;
+      padding: 10px 10px;
+      border-bottom: 2px solid $gray-light;
+    }
+
+    .field {
+      display: flex;
+      color: black;
+      justify-content: flex-end;
+    }
+  }
+  button {
+    display: flex;
+    justify-content: center;
+  }
+}
+.profile-box {
+  margin: 20px 20px;
+  background: #fff;
+  padding: 20px 20px;
+  border-radius: 15px;
+}
+.menu-side {
+  margin: 20px 20px;
+  background: #fff;
+  padding: 20px 20px;
+  border-radius: 15px;
+  div {
+    cursor: pointer;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      color: $primary-color;
+      background: rgba(0, 123, 255, 0.1);
+    }
+    
+    &.active {
+      color: $primary-color;
+      background: rgba(0, 123, 255, 0.1);
+      font-weight: 600;
+    }
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.btn {
+  margin: 20px auto;
+  padding: 10px 20px; // nếu muốn thêm padding
+  display: block; // để margin auto có tác dụng căn giữa
+}
