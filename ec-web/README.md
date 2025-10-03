@@ -154,13 +154,6 @@ The project uses SCSS for styling with a modular architecture:
 - **Layout**: Header, footer, and layout styles
 - **Pages**: Page-specific styles
 
-## 📱 Responsive Design
-
-The application is fully responsive and works on:
-- Desktop (1200px+)
-- Tablet (768px - 1199px)
-- Mobile (320px - 767px)
-
 ## 🔐 Authentication
 
 The application supports two types of authentication:
@@ -183,25 +176,6 @@ Administrators can:
 - View and update orders
 - Monitor user activity
 - Upload product images
-
-## 🧪 Testing
-
-Run tests with:
-```bash
-npm test
-```
-
-The project includes:
-- Unit tests for components
-- Integration tests for user flows
-- Performance testing with Web Vitals
-
-## 🚀 Deployment
-
-### Build for Production
-```bash
-npm run build
-```
 
 ## 🤝 Contributing
 
